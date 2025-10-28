@@ -54,3 +54,13 @@ $ sudo systemctl --system daemon-reload
 $ sudo systemctl enable home-assistant@homeassistant
 $ sudo systemctl start home-assistant@homeassistant
 ```
+
+## Using Sonoff Zigbee 3.0 USB Dongle (Plus)
+The 'homeassistant' user might have to be in the dialout group for this to work
+```
+sudo adduser homeassistant dialot
+```
+(then restart the pi)
+
+The integration should be visible as a integration in "http://[your pi ipaddress]:8123/config/integrations/dasboard", if not press add integration in the lower right corner and search for zigbee then it might show up. If you are trying to find the device in linux, it does show up as "Silicon Labs CP210x UART Bridge" and should be reachable through /dev/ttyUSB[serial port number].
+
